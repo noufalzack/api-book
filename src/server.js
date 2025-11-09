@@ -2,11 +2,16 @@ import express from "express";
 import bookRoutes from "./routes/bookRoutes.js";
 
 const app = express();
-app.use(express.json()); // Enables JSON parsing
+app.use(express.json());
 
-app.use("/books", bookRoutes); // Mount books route
+// Root route (optional, for testing)
+app.get("/", (req, res) => {
+  res.send("Books API is running ");
+});
 
-const PORT = 3000;
+app.use("/books", bookRoutes);
+
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
+  console.log(` Server running at http://localhost:${PORT}`);
 });
